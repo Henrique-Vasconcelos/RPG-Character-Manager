@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistemas de RPG</title>
+</head>
+<body>
+    <h1>Sistemas de RPG</h1>
+
+     <p th:if="${#lists.isEmpty(sistemas)}">Nenhum sistema cadastrado ainda.</p>
+     
+    <ul>
+        <li th:each="sistema : ${sistemas}">
+            <strong th:text="${sistema.nome}">Nome</strong> -
+            <span th:text="${sistema.descricao}">Descrição</span>
+        </li>
+    </ul>
+</body>
+</html>
