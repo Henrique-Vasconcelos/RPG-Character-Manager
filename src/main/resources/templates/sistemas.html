@@ -17,3 +17,21 @@
     </ul>
 </body>
 </html>
+
+<h2> Novo Sistema </h2>
+<!--th:object conecta o formulário ao objeto "novoSistema" enviado pelo Java-->
+<form th:action="@{/sistemas}" th:object="${novoSistema}" method="post">
+    <div>
+        <label>Nome:</label><br>
+        <!--th:field conecta o campo ao atributo "nome" do objeto "novoSistema"-->
+        <input type="text" th:field="*{nome}" placeholder="Ex: D&D 5e, Pathfinder, etc." required>
+    </div>
+    <br>
+    <div>
+        <label>Descrição:</label><br>
+        <textarea th:field="*{descricao}" placeholder="Resumo do sistema"></textarea>
+    </div>
+    <br>
+    <button type="submit">Salvar Sistema</button>
+</form> 
+    
