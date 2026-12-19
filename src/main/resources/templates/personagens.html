@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html   xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Personagens</title>  
+</head>
+<body>
+    <p><a th:href="@{/sistemas}">Gerar Sistema de RPG</a></p>
+
+    <h1>Meus Personagens</h1>
+
+    <p th:if="${#lists.isEmpty(personagens)}">Nenhum personagem cadastrado ainda.</p>
+
+    <ul>
+        <li th:each="p : ${personagens}">
+            <strong th:text="${p.nome}">Nome</strong> -
+            <span th:text="${p.classe}">Classe</span> -
+            <span th:text="${p.raca}">Raça</span> -
+            <span th:text="${p.nivel}">Nível</span>
+            (Nível: <span th:text="${p.nivel}">1</span>) |
+            PV : <span th:text="${p.pontosVida}">10</span> |
+            CA: <span th:text="${p.classeDeArmadura}">10</span> |
+            Sistema: <em th:text="${p.sistema.nome}">Sistema</em>
+        </li>
+    </ul>
+
+    <h2> Criar Novo Personagem </h2>
+      <form th:action="@{/personagens}" th:object="${novoPersonagem}" method="post">
+        <div>
+            <label>Sistema:</label><br>
+            <!-- O atributo name="sistemaId" casa com @RequestParam Long sistemaId no Java -->
+            <select name="sistemaId" required>
+                <option value="">Selecione um sistema...</option>
+                <option th:each="s : ${sistemas}" th:value="${s.id}" th:text="${s.nome}"></option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label>Nome:</label><br>
+            <input type="text" th:field="*{nome}" placeholder="Ex: Thorin" required>
+        </div>
+        <div>
+            <label>Raça:</label><br>
+            <input type="text" th:field="*{raca}" placeholder="Ex: Anão" required>
+        </div>
+        <div>
+            <label>Classe:</label><br>
+            <input type="text" th:field="*{classe}" placeholder="Ex: Guerreiro" required>
+        </div>
+        <div>
+            <label>Nível:</label><br>
+            <input type="number" th:field="*{nivel}" min="1" max="20" required>
+        </div>
+        <div>
+            <label>Pontos de Vida (PV):</label><br>
+            <input type="number" th:field="*{pontosVida}" min="1" required>
+        </div>
+        <div>
+            <label>Classe de Armadura (CA):</label><br>
+            <input type="number" th:field="*{classeDeArmadura}" min="1" required>
+        </div>
+        <br>
+        <button type="submit">Criar Personagem</button>
+    </form>
+</body>
+</html>
