@@ -32,6 +32,29 @@ public class Atributos {
         this.carisma = carisma;
     }
 
+        public int calcularModificador(int valor) {
+        return Math.floorDiv(valor - 10, 2);
+    }
+
+    public int getModificadorPorSigla(String sigla) {
+        return switch (sigla) {
+            case "FOR" -> calcularModificador(forca);
+            case "DES" -> calcularModificador(destreza);
+            case "CON" -> calcularModificador(constituicao);
+            case "INT" -> calcularModificador(inteligencia);
+            case "SAB" -> calcularModificador(sabedoria);
+            case "CAR" -> calcularModificador(carisma);
+            default -> 0;
+        };
+    }
+
+    public String formatarModificador(int valor) {
+        int mod = calcularModificador(valor);
+        return mod >= 0 ? "+" + mod : String.valueOf(mod);
+    }
+
+
+    // Getters e Setters
     public Personagem getPersonagem() {
         return personagem;
     }
@@ -88,8 +111,4 @@ public class Atributos {
         this.carisma = carisma;
     }
 
-        public String formatarModificador(int valor) {
-        int mod = Math.floorDiv(valor - 10, 2);
-        return mod >= 0 ? "+" + mod : String.valueOf(mod);
-    }
 }

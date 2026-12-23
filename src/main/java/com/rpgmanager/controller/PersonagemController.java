@@ -1,11 +1,17 @@
 package com.rpgmanager.controller;
 
 import com.rpgmanager.model.Atributos;
+import com.rpgmanager.model.Pericia;
 import com.rpgmanager.model.Personagem;
 import com.rpgmanager.model.SistemaRpg;
 import com.rpgmanager.repository.AtributosRepository;
 import com.rpgmanager.repository.PersonagemRepository;
 import com.rpgmanager.repository.SistemaRpgRepository;
+import com.rpgmanager.repository.PericiaRepository;
+import com.rpgmanager.model.Pericia;
+
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +26,13 @@ public class PersonagemController {
     private final PersonagemRepository personagemRepository;
     private final SistemaRpgRepository sistemaRpgRepository;
     private final AtributosRepository atributosRepository;
+    private final PericiaRepository periciaRepository;
 
-    public PersonagemController(PersonagemRepository personagemRepository, SistemaRpgRepository sistemaRpgRepository, AtributosRepository atributosRepository) {
+    public PersonagemController(PersonagemRepository personagemRepository, SistemaRpgRepository sistemaRpgRepository, AtributosRepository atributosRepository, PericiaRepository periciaRepository) {
         this.personagemRepository = personagemRepository;
         this.sistemaRpgRepository = sistemaRpgRepository;
         this.atributosRepository = atributosRepository;
+        this.periciaRepository = periciaRepository;
     }
 
     @GetMapping("/personagens")
@@ -56,6 +64,8 @@ public class PersonagemController {
         atributosIniciais.setPersonagem(salvo);
         atributosRepository.save(atributosIniciais);
 
+        criarPericiasPadraoDnd(salvo); // Criar perícias padrão para o novo personagem
+
         return "redirect:/personagens";
     }
 
@@ -63,9 +73,15 @@ public class PersonagemController {
     public String abrirFicha(@PathVariable Long id, Model model) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
         Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();
+                List<Pericia> pericias = periciaRepository.findByPersonagemId(id);
+        if (pericias.isEmpty()) {
+            pericias = criarPericiasPadraoDnd(personagem);
+        }
 
+        model.addAttribute("pericias", pericias);
         model.addAttribute("personagem", personagem);
         model.addAttribute("atributos", atributos);
+        
         return "ficha";
     }
 
@@ -74,6 +90,7 @@ public class PersonagemController {
                                  @RequestParam int nivel,
                                  @RequestParam int pontosVida,
                                  @RequestParam int classeDeArmadura,
+                                 @RequestParam (required = false) List<Long> periciasProficientesIds,
                                  Atributos atributosForm) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
         personagem.setNivel(nivel);
@@ -90,9 +107,37 @@ public class PersonagemController {
         atributos.setCarisma(atributosForm.getCarisma());
         atributosRepository.save(atributos);
 
+        List<Pericia> pericias = periciaRepository.findByPersonagemId(id);
+        for (Pericia p : pericias) {
+            boolean marcada = periciasProficientesIds != null && periciasProficientesIds.contains(p.getId());
+            p.setProficiente(marcada);
+        }
+        periciaRepository.saveAll(pericias);
+
         return "redirect:/personagens/" + id;
     }
-    
-    
 
+        private List<Pericia> criarPericiasPadraoDnd(Personagem personagem) {
+        List<Pericia> lista = List.of(
+            new Pericia("Acrobacia", "DES", false, personagem),
+            new Pericia("Arcanismo", "INT", false, personagem),
+            new Pericia("Atletismo", "FOR", false, personagem),
+            new Pericia("Atuação", "CAR", false, personagem),
+            new Pericia("Enganação", "CAR", false, personagem),
+            new Pericia("Furtividade", "DES", false, personagem),
+            new Pericia("História", "INT", false, personagem),
+            new Pericia("Intimidação", "CAR", false, personagem),
+            new Pericia("Intuição", "SAB", false, personagem),
+            new Pericia("Investigação", "INT", false, personagem),
+            new Pericia("Lidar com Animais", "SAB", false, personagem),
+            new Pericia("Medicina", "SAB", false, personagem),
+            new Pericia("Natureza", "INT", false, personagem),
+            new Pericia("Percepção", "SAB", false, personagem),
+            new Pericia("Persuasão", "CAR", false, personagem),
+            new Pericia("Prestidigitação", "DES", false, personagem),
+            new Pericia("Religião", "INT", false, personagem),
+            new Pericia("Sobrevivência", "SAB", false, personagem)
+        );
+        return periciaRepository.saveAll(lista);
+    }
 }

@@ -35,6 +35,10 @@ public class Personagem {
         this.classeDeArmadura = classeDeArmadura;
     }
 
+    public int getBonusProficiencia() {
+        return 2 + (Math.max(this.nivel, 1) - 1) / 4;
+    }
+
     // Getters and Setters
     public String getNome() {
         return nome;
