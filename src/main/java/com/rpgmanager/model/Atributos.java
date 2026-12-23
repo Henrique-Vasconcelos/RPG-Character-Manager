@@ -87,4 +87,9 @@ public class Atributos {
     public void setCarisma(int carisma) {
         this.carisma = carisma;
     }
+
+        public String formatarModificador(int valor) {
+        int mod = Math.floorDiv(valor - 10, 2);
+        return mod >= 0 ? "+" + mod : String.valueOf(mod);
+    }
 }

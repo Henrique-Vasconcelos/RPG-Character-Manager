@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${personagem.nome}">Ficha</title>
+</head>
+<body>
+    <p><a th:href="@{/personagens}">Voltar para Meus Personagens</a></p>
+
+    <h1 th:text="${personagem.nome}">Nome do Personagem</h1>
+    <p>
+        <span th:text="${personagem.raca}">Raça</span> •
+        <span th:text="${personagem.classe}">Classe</span> •
+        Sistema: <strong th:text="${personagem.sistema.nome}">Sistema</strong>
+    </p>
+
+    <form th:action="@{/personagens/{id}/atualizar(id=${personagem.id})}" th:object="${atributos}" method="post">
+        <h2>Status</h2>
+        <div>
+            <label>Nível:</label>
+            <input type="number" name="nivel" th:value="${personagem.nivel}" min="1" max="20" required>
+        </div>
+        <div>
+            <label>Pontos de Vida (PV):</label>
+            <input type="number" name="pontosVida" th:value="${personagem.pontosVida}" min="0" required>
+        </div>
+        <div>
+            <label>Classe de Armadura (CA):</label>
+            <input type="number" name="classeDeArmadura" th:value="${personagem.classeDeArmadura}" min="1" required>
+        </div>
+
+        <h2>Atributos</h2>
+        <div>
+            <label>Força:</label>
+            <input type="number" th:field="*{forca}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.forca)}">+0</strong>)
+        </div>
+        <div>
+            <label>Destreza:</label>
+            <input type="number" th:field="*{destreza}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.destreza)}">+0</strong>)
+        </div>
+        <div>
+            <label>Constituição:</label>
+            <input type="number" th:field="*{constituicao}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.constituicao)}">+0</strong>)
+        </div>
+        <div>
+            <label>Inteligência:</label>
+            <input type="number" th:field="*{inteligencia}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.inteligencia)}">+0</strong>)
+        </div>
+        <div>
+            <label>Sabedoria:</label>
+            <input type="number" th:field="*{sabedoria}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.sabedoria)}">+0</strong>)
+        </div>
+        <div>
+            <label>Carisma:</label>
+            <input type="number" th:field="*{carisma}" min="1" max="30" required>
+            (Mod: <strong th:text="${atributos.formatarModificador(atributos.carisma)}">+0</strong>)
+        </div>
+
+        <br>
+        <button type="submit">Salvar Ficha</button>
+    </form>
+</body>
+</html>

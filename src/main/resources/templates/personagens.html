@@ -13,7 +13,9 @@
 
     <ul>
         <li th:each="p : ${personagens}">
-            <strong th:text="${p.nome}">Nome</strong> -
+            <a th:href="@{/personagens/{id}(id=${p.id})}">
+                <strong th:text="${p.nome}">Nome</strong>
+            </a> |
             <span th:text="${p.classe}">Classe</span> -
             <span th:text="${p.raca}">Raça</span> -
             <span th:text="${p.nivel}">Nível</span>

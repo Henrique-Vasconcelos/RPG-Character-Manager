@@ -9,8 +9,11 @@ import com.rpgmanager.repository.SistemaRpgRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 public class PersonagemController {
@@ -55,5 +58,41 @@ public class PersonagemController {
 
         return "redirect:/personagens";
     }
+
+    @GetMapping("/personagens/{id}")
+    public String abrirFicha(@PathVariable Long id, Model model) {
+        Personagem personagem = personagemRepository.findById(id).orElseThrow();
+        Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();
+
+        model.addAttribute("personagem", personagem);
+        model.addAttribute("atributos", atributos);
+        return "ficha";
+    }
+
+    @PostMapping("/personagens/{id}/atualizar")
+    public String atualizarFicha(@PathVariable Long id,
+                                 @RequestParam int nivel,
+                                 @RequestParam int pontosVida,
+                                 @RequestParam int classeDeArmadura,
+                                 Atributos atributosForm) {
+        Personagem personagem = personagemRepository.findById(id).orElseThrow();
+        personagem.setNivel(nivel);
+        personagem.setPontosVida(pontosVida);
+        personagem.setClasseDeArmadura(classeDeArmadura);
+        personagemRepository.save(personagem);
+        
+        Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();
+        atributos.setForca(atributosForm.getForca());
+        atributos.setDestreza(atributosForm.getDestreza());
+        atributos.setConstituicao(atributosForm.getConstituicao());
+        atributos.setInteligencia(atributosForm.getInteligencia());
+        atributos.setSabedoria(atributosForm.getSabedoria());
+        atributos.setCarisma(atributosForm.getCarisma());
+        atributosRepository.save(atributos);
+
+        return "redirect:/personagens/" + id;
+    }
+    
+    
 
 }
