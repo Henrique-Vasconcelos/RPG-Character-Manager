@@ -75,5 +75,49 @@
         <br>
         <button type="submit">Salvar Ficha</button>
     </form>
+        <hr>
+    <h2>Inventário</h2>
+    <p>Peso total carregado: <strong th:text="${#numbers.formatDecimal(pesoTotal, 1, 2)}">0.00</strong> kg</p>
+
+    <p th:if="${#lists.isEmpty(inventario)}">Mochila vazia.</p>
+
+    <ul>
+        <li th:each="item : ${inventario}">
+            <strong th:text="${item.nomeItem}">Item</strong>
+            (x<span th:text="${item.quantidade}">1</span> —
+            <span th:text="${item.peso}">0</span> kg cada |
+            Total: <span th:text="${#numbers.formatDecimal(item.pesoTotal, 1, 2)}">0</span> kg)
+            <span th:if="${item.descricao != null and !item.descricao.isEmpty()}"
+                  th:text="' — ' + ${item.descricao}"></span>
+
+            <form th:action="@{/personagens/{id}/inventario/{itemId}/remover(id=${personagem.id}, itemId=${item.id})}"
+                  method="post" style="display:inline;">
+                <button type="submit">Remover</button>
+            </form>
+        </li>
+    </ul>
+
+    <h3>Adicionar Item</h3>
+    <form th:action="@{/personagens/{id}/inventario(id=${personagem.id})}" th:object="${novoItem}" method="post">
+        <div>
+            <label>Nome do Item:</label><br>
+            <input type="text" th:field="*{nomeItem}" placeholder="Ex: Poção de Cura" required>
+        </div>
+        <div>
+            <label>Descrição (opcional):</label><br>
+            <input type="text" th:field="*{descricao}" placeholder="Ex: Recupera 2d4+2 PV">
+        </div>
+        <div>
+            <label>Quantidade:</label><br>
+            <input type="number" th:field="*{quantidade}" min="1" required>
+        </div>
+        <div>
+            <label>Peso unitário (kg):</label><br>
+            <!-- step="0.01" permite digitar pesos quebrados como 0.5 -->
+            <input type="number" th:field="*{peso}" step="0.01" min="0" required>
+        </div>
+        <br>
+        <button type="submit">Adicionar ao Inventário</button>
+    </form>
 </body>
 </html>

@@ -8,7 +8,8 @@ import com.rpgmanager.repository.AtributosRepository;
 import com.rpgmanager.repository.PersonagemRepository;
 import com.rpgmanager.repository.SistemaRpgRepository;
 import com.rpgmanager.repository.PericiaRepository;
-import com.rpgmanager.model.Pericia;
+import com.rpgmanager.repository.ItemInventarioRepository;
+import com.rpgmanager.model.ItemInventario;
 
 import java.util.List;
 
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 
 @Controller
@@ -27,12 +28,14 @@ public class PersonagemController {
     private final SistemaRpgRepository sistemaRpgRepository;
     private final AtributosRepository atributosRepository;
     private final PericiaRepository periciaRepository;
+    private final ItemInventarioRepository itemInventarioRepository;
 
-    public PersonagemController(PersonagemRepository personagemRepository, SistemaRpgRepository sistemaRpgRepository, AtributosRepository atributosRepository, PericiaRepository periciaRepository) {
+    public PersonagemController(PersonagemRepository personagemRepository, SistemaRpgRepository sistemaRpgRepository, AtributosRepository atributosRepository, PericiaRepository periciaRepository, ItemInventarioRepository itemInventarioRepository) {
         this.personagemRepository = personagemRepository;
         this.sistemaRpgRepository = sistemaRpgRepository;
         this.atributosRepository = atributosRepository;
         this.periciaRepository = periciaRepository;
+        this.itemInventarioRepository = itemInventarioRepository;
     }
 
     @GetMapping("/personagens")
@@ -77,6 +80,17 @@ public class PersonagemController {
         if (pericias.isEmpty()) {
             pericias = criarPericiasPadraoDnd(personagem);
         }
+                List<ItemInventario> inventario = itemInventarioRepository.findByPersonagemId(id);
+        double pesoTotal = inventario.stream()
+                .mapToDouble(ItemInventario::getPesoTotal)
+                .sum();
+
+        ItemInventario novoItem = new ItemInventario();
+        novoItem.setQuantidade(1);
+
+        model.addAttribute("inventario", inventario);
+        model.addAttribute("pesoTotal", pesoTotal);
+        model.addAttribute("novoItem", novoItem);
 
         model.addAttribute("pericias", pericias);
         model.addAttribute("personagem", personagem);
@@ -114,6 +128,8 @@ public class PersonagemController {
         }
         periciaRepository.saveAll(pericias);
 
+        
+
         return "redirect:/personagens/" + id;
     }
 
@@ -139,5 +155,21 @@ public class PersonagemController {
             new Pericia("Sobrevivência", "SAB", false, personagem)
         );
         return periciaRepository.saveAll(lista);
+    }
+
+        @PostMapping("/personagens/{id}/inventario")
+    public String adicionarItem(@PathVariable Long id, ItemInventario novoItem) {
+        Personagem personagem = personagemRepository.findById(id).orElseThrow();
+        // Importante: zera o id porque o Spring tenta copiar o {id} da URL para o objeto
+        novoItem.setId(null);
+        novoItem.setPersonagem(personagem);
+        itemInventarioRepository.save(novoItem);
+        return "redirect:/personagens/" + id;
+    }
+
+    @PostMapping("/personagens/{id}/inventario/{itemId}/remover")
+    public String removerItem(@PathVariable Long id, @PathVariable Long itemId) {
+        itemInventarioRepository.deleteById(itemId);
+        return "redirect:/personagens/" + id;
     }
 }
