@@ -1,0 +1,129 @@
+:root {
+    --carmesim: #6b1d1d;
+    --carmesim-escuro: #3d0f0f;
+    --pergaminho: #ede6d6;
+    --card-bg: #faf7f0;
+    --borda: #cfc3ad;
+    --texto: #241e1a;
+}
+
+body {
+    background-color: var(--pergaminho);
+    color: var(--texto);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.banner-ficha {
+    background: linear-gradient(135deg, var(--carmesim-escuro), var(--carmesim));
+    color: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    border-bottom: 4px solid #2a0909;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.banner-ficha h1 {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    margin: 0;
+}
+
+.nivel-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #1f1b18;
+    border: 3px solid #d4af37;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.card-rpg {
+    background-color: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.titulo-secao {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--carmesim);
+    border-bottom: 2px solid var(--borda);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.atributo-box {
+    background: var(--card-bg);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--carmesim);
+    border-radius: 8px;
+    text-align: center;
+    padding: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.atributo-sigla {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--carmesim);
+    letter-spacing: 1px;
+}
+
+.atributo-mod {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0.2rem 0;
+}
+
+.atributo-input {
+    width: 64px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: #1f1b18;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 2px 4px;
+}
+
+.stat-destaque {
+    background: #f1eadc;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 0.6rem;
+    text-align: center;
+}
+
+.pericia-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.28rem 0.4rem;
+    border-bottom: 1px solid #e7dfd0;
+    font-size: 0.92rem;
+}
+
+.pericia-linha:hover {
+    background-color: #f1eadc;
+}
+
+.btn-rpg {
+    background-color: var(--carmesim);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-rpg:hover {
+    background-color: var(--carmesim-escuro);
+    color: #fff;
+}

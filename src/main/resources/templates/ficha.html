@@ -2,122 +2,192 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${personagem.nome}">Ficha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${personagem.nome} + ' - Ficha RPG'">Ficha</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/ficha.css}">
 </head>
 <body>
-    <p><a th:href="@{/personagens}">Voltar para Meus Personagens</a></p>
+<div class="container py-4">
 
-    <h1 th:text="${personagem.nome}">Nome do Personagem</h1>
-    <p>
-        <span th:text="${personagem.raca}">Raça</span> •
-        <span th:text="${personagem.classe}">Classe</span> •
-        Sistema: <strong th:text="${personagem.sistema.nome}">Sistema</strong>
-    </p>
+    <div class="mb-3">
+        <a th:href="@{/personagens}" class="btn btn-sm btn-outline-dark">← Voltar para Meus Personagens</a>
+    </div>
 
-    <form th:action="@{/personagens/{id}/atualizar(id=${personagem.id})}" th:object="${atributos}" method="post">
-        <h2>Status</h2>
-                <p>Bônus de Proficiência: <strong th:text="'+' + ${personagem.bonusProficiencia}">+2</strong></p>
+    <!-- Banner Carmesim no Topo -->
+    <div class="banner-ficha d-flex justify-content-between align-items-center mb-4">
         <div>
-            <label>Nível:</label>
-            <input type="number" name="nivel" th:value="${personagem.nivel}" min="1" max="20" required>
+            <h1 th:text="${personagem.nome}">Nome</h1>
+            <div class="mt-1 opacity-75">
+                <span th:text="${personagem.raca}">Raça</span> •
+                <span th:text="${personagem.classe}">Classe</span> •
+                <span th:text="${personagem.sistema.nome}">Sistema</span>
+            </div>
         </div>
-        <div>
-            <label>Pontos de Vida (PV):</label>
-            <input type="number" name="pontosVida" th:value="${personagem.pontosVida}" min="0" required>
+        <div class="nivel-badge">
+            <small style="font-size: 0.6rem; letter-spacing: 1px;">NÍVEL</small>
+            <span class="fs-4" th:text="${personagem.nivel}">1</span>
         </div>
-        <div>
-            <label>Classe de Armadura (CA):</label>
-            <input type="number" name="classeDeArmadura" th:value="${personagem.classeDeArmadura}" min="1" required>
-        </div>
+    </div>
 
-        <h2>Atributos</h2>
-        <div>
-            <label>Força:</label>
-            <input type="number" th:field="*{forca}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.forca)}">+0</strong>)
-        </div>
-        <div>
-            <label>Destreza:</label>
-            <input type="number" th:field="*{destreza}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.destreza)}">+0</strong>)
-        </div>
-        <div>
-            <label>Constituição:</label>
-            <input type="number" th:field="*{constituicao}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.constituicao)}">+0</strong>)
-        </div>
-        <div>
-            <label>Inteligência:</label>
-            <input type="number" th:field="*{inteligencia}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.inteligencia)}">+0</strong>)
-        </div>
-        <div>
-            <label>Sabedoria:</label>
-            <input type="number" th:field="*{sabedoria}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.sabedoria)}">+0</strong>)
-        </div>
-        <div>
-            <label>Carisma:</label>
-            <input type="number" th:field="*{carisma}" min="1" max="30" required>
-            (Mod: <strong th:text="${atributos.formatarModificador(atributos.carisma)}">+0</strong>)
-        </div>
-                <h2>Perícias</h2>
-        <div th:each="pericia : ${pericias}">
-            <label>
-                <input type="checkbox" name="periciasProficientesIds"
-                       th:value="${pericia.id}" th:checked="${pericia.proficiente}">
-                <span th:text="${pericia.nome}">Perícia</span>
-                (<span th:text="${pericia.atributoBase}">FOR</span>):
-                <strong th:text="${pericia.formatarBonus(atributos, personagem.bonusProficiencia)}">+0</strong>
-            </label>
-        </div>
+    <div class="row g-4">
+        <!-- Coluna Principal da Ficha (Atributos + Combate + Perícias) -->
+        <div class="col-lg-8">
+            <form th:action="@{/personagens/{id}/atualizar(id=${personagem.id})}" th:object="${atributos}" method="post">
 
-        <br>
-        <button type="submit">Salvar Ficha</button>
-    </form>
-        <hr>
-    <h2>Inventário</h2>
-    <p>Peso total carregado: <strong th:text="${#numbers.formatDecimal(pesoTotal, 1, 2)}">0.00</strong> kg</p>
+                <!-- Fileira dos 6 Atributos -->
+                <div class="row g-2 mb-4">
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">FOR</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.forca)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{forca}" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">DES</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.destreza)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{destreza}" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">CON</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.constituicao)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{constituicao}" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">INT</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.inteligencia)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{inteligencia}" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">SAB</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.sabedoria)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{sabedoria}" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <div class="atributo-box">
+                            <div class="atributo-sigla">CAR</div>
+                            <div class="atributo-mod" th:text="${atributos.formatarModificador(atributos.carisma)}">+0</div>
+                            <input type="number" class="atributo-input" th:field="*{carisma}" min="1" max="30" required>
+                        </div>
+                    </div>
+                </div>
 
-    <p th:if="${#lists.isEmpty(inventario)}">Mochila vazia.</p>
+                <!-- Subcolunas: Combate/Status à esquerda e Perícias ao centro -->
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <div class="card-rpg">
+                            <div class="titulo-secao">Combate &amp; Status</div>
 
-    <ul>
-        <li th:each="item : ${inventario}">
-            <strong th:text="${item.nomeItem}">Item</strong>
-            (x<span th:text="${item.quantidade}">1</span> —
-            <span th:text="${item.peso}">0</span> kg cada |
-            Total: <span th:text="${#numbers.formatDecimal(item.pesoTotal, 1, 2)}">0</span> kg)
-            <span th:if="${item.descricao != null and !item.descricao.isEmpty()}"
-                  th:text="' — ' + ${item.descricao}"></span>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <div class="stat-destaque">
+                                        <small class="text-muted d-block">INICIATIVA</small>
+                                        <strong class="fs-4" th:text="${atributos.formatarModificador(atributos.destreza)}">+0</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-destaque">
+                                        <small class="text-muted d-block">PROFICIÊNCIA</small>
+                                        <strong class="fs-4" th:text="'+' + ${personagem.bonusProficiencia}">+2</strong>
+                                    </div>
+                                </div>
+                            </div>
 
-            <form th:action="@{/personagens/{id}/inventario/{itemId}/remover(id=${personagem.id}, itemId=${item.id})}"
-                  method="post" style="display:inline;">
-                <button type="submit">Remover</button>
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold mb-1">Classe de Armadura (CA)</label>
+                                <input type="number" class="form-control" name="classeDeArmadura" th:value="${personagem.classeDeArmadura}" min="1" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold mb-1">Pontos de Vida (PV)</label>
+                                <input type="number" class="form-control" name="pontosVida" th:value="${personagem.pontosVida}" min="0" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold mb-1">Nível</label>
+                                <input type="number" class="form-control" name="nivel" th:value="${personagem.nivel}" min="1" max="20" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-rpg w-100 py-2">Salvar Ficha</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <div class="card-rpg">
+                            <div class="titulo-secao">Perícias</div>
+                            <div th:each="pericia : ${pericias}" class="pericia-linha">
+                                <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                    <input class="form-check-input mt-0" type="checkbox" name="periciasProficientesIds"
+                                           th:value="${pericia.id}" th:checked="${pericia.proficiente}">
+                                    <span class="badge bg-secondary" style="width: 38px;" th:text="${pericia.atributoBase}">FOR</span>
+                                    <span th:text="${pericia.nome}">Perícia</span>
+                                </label>
+                                <strong th:text="${pericia.formatarBonus(atributos, personagem.bonusProficiencia)}">+0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </form>
-        </li>
-    </ul>
+        </div>
 
-    <h3>Adicionar Item</h3>
-    <form th:action="@{/personagens/{id}/inventario(id=${personagem.id})}" th:object="${novoItem}" method="post">
-        <div>
-            <label>Nome do Item:</label><br>
-            <input type="text" th:field="*{nomeItem}" placeholder="Ex: Poção de Cura" required>
+        <!-- Coluna da Direita: Inventário -->
+        <div class="col-lg-4">
+            <div class="card-rpg mb-3">
+                <div class="titulo-secao d-flex justify-content-between">
+                    <span>Inventário</span>
+                    <span th:text="${#numbers.formatDecimal(pesoTotal, 1, 2)} + ' kg'">0.00 kg</span>
+                </div>
+
+                <p th:if="${#lists.isEmpty(inventario)}" class="text-muted small mb-2">Mochila vazia.</p>
+
+                <div th:each="item : ${inventario}" class="border-bottom pb-2 mb-2">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong th:text="${item.nomeItem}">Item</strong>
+                            <span class="badge bg-dark ms-1" th:text="'x' + ${item.quantidade}">x1</span>
+                            <div class="small text-muted">
+                                <span th:text="${item.peso}">0</span> kg un. •
+                                Total: <span th:text="${#numbers.formatDecimal(item.pesoTotal, 1, 2)}">0</span> kg
+                            </div>
+                            <div th:if="${item.descricao != null and !item.descricao.isEmpty()}"
+                                 class="small fst-italic text-secondary" th:text="${item.descricao}"></div>
+                        </div>
+                        <form th:action="@{/personagens/{id}/inventario/{itemId}/remover(id=${personagem.id}, itemId=${item.id})}" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">×</button>
+                        </form>
+                    </div>
+                </div>
+
+                <hr>
+                <h6 class="fw-bold mb-2">Adicionar Item</h6>
+                <form th:action="@{/personagens/{id}/inventario(id=${personagem.id})}" th:object="${novoItem}" method="post">
+                    <div class="mb-2">
+                        <input type="text" class="form-control form-control-sm" th:field="*{nomeItem}" placeholder="Nome do item" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" class="form-control form-control-sm" th:field="*{descricao}" placeholder="Descrição (opcional)">
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" th:field="*{quantidade}" min="1" placeholder="Qtd" required>
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control form-control-sm" th:field="*{peso}" step="0.01" min="0" placeholder="Peso (kg)" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-rpg w-100">Adicionar Item</button>
+                </form>
+            </div>
         </div>
-        <div>
-            <label>Descrição (opcional):</label><br>
-            <input type="text" th:field="*{descricao}" placeholder="Ex: Recupera 2d4+2 PV">
-        </div>
-        <div>
-            <label>Quantidade:</label><br>
-            <input type="number" th:field="*{quantidade}" min="1" required>
-        </div>
-        <div>
-            <label>Peso unitário (kg):</label><br>
-            <!-- step="0.01" permite digitar pesos quebrados como 0.5 -->
-            <input type="number" th:field="*{peso}" step="0.01" min="0" required>
-        </div>
-        <br>
-        <button type="submit">Adicionar ao Inventário</button>
-    </form>
+    </div>
+
+</div>
 </body>
 </html>
