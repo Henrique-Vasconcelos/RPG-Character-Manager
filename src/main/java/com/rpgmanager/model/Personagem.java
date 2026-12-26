@@ -18,6 +18,8 @@ public class Personagem {
     private String classe;
     private String raca;
     private int classeDeArmadura;
+    private int pontosVidaMaximos;
+    private String deslocamento;
 
     @ManyToOne //Muitosd personagens para um sistema
     @JoinColumn(name = "sistema_id", nullable = false) //Define a coluna de junção
@@ -26,17 +28,30 @@ public class Personagem {
     public Personagem() {
     }
 
-    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura) {
+    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento) {
         this.nome = nome;
         this.nivel = nivel;
         this.pontosVida = pontosVida;
         this.classe = classe;
         this.raca = raca;
+        this.pontosVidaMaximos = pontosVidaMaximos;
+        this.deslocamento = deslocamento;
         this.classeDeArmadura = classeDeArmadura;
     }
 
     public int getBonusProficiencia() {
         return 2 + (Math.max(this.nivel, 1) - 1) / 4;
+    }
+        public int getPorcentagemVida() {
+        if (this.pontosVidaMaximos <= 0) {
+            return this.pontosVida > 0 ? 100 : 0;
+        }
+        int pct = (this.pontosVida * 100) / this.pontosVidaMaximos;
+        return Math.max(0, Math.min(pct, 100)); // Mantém sempre entre 0 e 100
+    }
+
+    public String getCorBarraVida() {
+        return getPorcentagemVida() <= 20 ? "bg-danger" : "bg-success";
     }
 
     // Getters and Setters
@@ -46,6 +61,22 @@ public class Personagem {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public int getPontosVidaMaximos() {
+        return pontosVidaMaximos;
+    }
+
+    public void setPontosVidaMaximos(int pontosVidaMaximos) {
+        this.pontosVidaMaximos = pontosVidaMaximos;
+    }
+
+    public String getDeslocamento() {
+        return deslocamento;
+    }
+
+    public void setDeslocamento(String deslocamento) {
+        this.deslocamento = deslocamento;
     }
 
     public int getNivel() {

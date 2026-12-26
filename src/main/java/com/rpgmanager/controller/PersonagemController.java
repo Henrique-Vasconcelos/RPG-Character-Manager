@@ -55,6 +55,12 @@ public class PersonagemController {
         // Associar o personagem ao sistema selecionado
         SistemaRpg sistema = sistemaRpgRepository.findById(sistemaId).orElseThrow(() -> new IllegalArgumentException("Sistema não encontrado"));
         novoPersonagem.setSistema(sistema);
+            if (novoPersonagem.getPontosVidaMaximos() <= 0) {
+            novoPersonagem.setPontosVidaMaximos(novoPersonagem.getPontosVida());
+        }
+        if (novoPersonagem.getDeslocamento() == null || novoPersonagem.getDeslocamento().isBlank()) {
+            novoPersonagem.setDeslocamento("9m");
+        }
         Personagem salvo = personagemRepository.save(novoPersonagem);
 
         // Criar atributos padrão para o novo personagem
@@ -76,11 +82,15 @@ public class PersonagemController {
     @GetMapping("/personagens/{id}")
     public String abrirFicha(@PathVariable Long id, Model model) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
+        if (personagem.getPontosVidaMaximos() <= 0) {
+            personagem.setPontosVidaMaximos(personagem.getPontosVida());
+        }
+        if (personagem.getDeslocamento() == null || personagem.getDeslocamento().isBlank()) {
+            personagem.setDeslocamento("9m");
+        }
         Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();
                 List<Pericia> pericias = periciaRepository.findByPersonagemId(id);
-        if (pericias.isEmpty()) {
-            pericias = criarPericiasPadraoDnd(personagem);
-        }
+        
                 List<ItemInventario> inventario = itemInventarioRepository.findByPersonagemId(id);
         double pesoTotal = inventario.stream()
                 .mapToDouble(ItemInventario::getPesoTotal)
@@ -106,11 +116,15 @@ public class PersonagemController {
                                  @RequestParam int pontosVida,
                                  @RequestParam int classeDeArmadura,
                                  @RequestParam (required = false) List<Long> periciasProficientesIds,
-                                 Atributos atributosForm) {
+                                 Atributos atributosForm,
+                                @RequestParam int pontosVidaMaximos,
+                                @RequestParam String deslocamento) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
         personagem.setNivel(nivel);
         personagem.setPontosVida(pontosVida);
         personagem.setClasseDeArmadura(classeDeArmadura);
+        personagem.setPontosVidaMaximos(pontosVidaMaximos);
+        personagem.setDeslocamento(deslocamento);
         personagemRepository.save(personagem);
         
         Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();
