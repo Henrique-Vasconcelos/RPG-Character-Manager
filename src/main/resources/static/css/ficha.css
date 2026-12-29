@@ -144,3 +144,20 @@ body {
     color: #d4af37;
     flex-shrink: 0;
 }
+
+.death-check {
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50% !important;
+    cursor: pointer;
+}
+
+.death-sucesso:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.death-falha:checked {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}

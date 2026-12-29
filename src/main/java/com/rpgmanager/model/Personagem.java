@@ -20,6 +20,8 @@ public class Personagem {
     private int classeDeArmadura;
     private int pontosVidaMaximos;
     private String deslocamento;
+    private int sucessosMorte;
+    private int falhasMorte;
 
     @ManyToOne //Muitosd personagens para um sistema
     @JoinColumn(name = "sistema_id", nullable = false) //Define a coluna de junção
@@ -31,7 +33,7 @@ public class Personagem {
     public Personagem() {
     }
 
-    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento, String fotoUrl) {
+    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento, String fotoUrl, int sucessosMorte, int falhasMorte) {
         this.nome = nome;
         this.nivel = nivel;
         this.pontosVida = pontosVida;
@@ -41,6 +43,8 @@ public class Personagem {
         this.deslocamento = deslocamento;
         this.classeDeArmadura = classeDeArmadura;
         this.fotoUrl = fotoUrl;
+        this.sucessosMorte = sucessosMorte;
+        this.falhasMorte = falhasMorte;
     }
 
     public int getBonusProficiencia() {
@@ -145,6 +149,22 @@ public class Personagem {
 
     public void setFotoUrl(String fotoUrl) {
         this.fotoUrl = fotoUrl;
+    }
+
+    public int getSucessosMorte() {
+        return sucessosMorte;
+    }
+
+    public void setSucessosMorte(int sucessosMorte) {
+        this.sucessosMorte = sucessosMorte;
+    }
+
+    public int getFalhasMorte() {
+        return falhasMorte;
+    }
+
+    public void setFalhasMorte(int falhasMorte) {
+        this.falhasMorte = falhasMorte;
     }
     
 }

@@ -126,7 +126,9 @@ public class PersonagemController {
                                  Atributos atributosForm,
                                  @RequestParam int pontosVidaMaximos,
                                  @RequestParam String deslocamento,
-                                 @RequestParam(required = false) String fotoUrl) {
+                                 @RequestParam(required = false) String fotoUrl,
+                                 @RequestParam(required = false) List<Integer> sucessosMorteCheck,
+                                 @RequestParam(required = false) List<Integer> falhasMorteCheck) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
         personagem.setNivel(nivel);
         personagem.setPontosVida(pontosVida);
@@ -134,6 +136,10 @@ public class PersonagemController {
         personagem.setPontosVidaMaximos(pontosVidaMaximos);
         personagem.setDeslocamento(deslocamento);
         personagem.setFotoUrl(fotoUrl);
+        int sucessos = sucessosMorteCheck != null ? Math.min(sucessosMorteCheck.size(), 3) : 0;
+        int falhas = falhasMorteCheck != null ? Math.min(falhasMorteCheck.size(), 3) : 0;
+        personagem.setSucessosMorte(sucessos);
+        personagem.setFalhasMorte(falhas);
         personagemRepository.save(personagem);
         
         Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();

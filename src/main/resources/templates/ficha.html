@@ -131,6 +131,31 @@
                                 </div>
                             </div>
 
+                            <!-- Testes Contra a Morte -->
+                            <div class="stat-destaque mb-3 text-start"
+                                 th:classappend="${personagem.pontosVida == 0} ? 'border-danger bg-danger-subtle' : ''">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <small class="fw-bold text-uppercase" style="font-size: 0.68rem;">Testes Contra a Morte</small>
+                                    <span th:if="${personagem.pontosVida == 0}" class="badge bg-danger">0 PV!</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center small mb-1">
+                                    <span class="text-success fw-semibold">Sucessos</span>
+                                    <div class="d-flex gap-2">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-sucesso" name="sucessosMorteCheck" value="1" th:checked="${personagem.sucessosMorte >= 1}">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-sucesso" name="sucessosMorteCheck" value="1" th:checked="${personagem.sucessosMorte >= 2}">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-sucesso" name="sucessosMorteCheck" value="1" th:checked="${personagem.sucessosMorte >= 3}">
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center small">
+                                    <span class="text-danger fw-semibold">Falhas</span>
+                                    <div class="d-flex gap-2">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-falha" name="falhasMorteCheck" value="1" th:checked="${personagem.falhasMorte >= 1}">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-falha" name="falhasMorteCheck" value="1" th:checked="${personagem.falhasMorte >= 2}">
+                                        <input type="checkbox" class="form-check-input mt-0 death-check death-falha" name="falhasMorteCheck" value="1" th:checked="${personagem.falhasMorte >= 3}">
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="row g-2 mb-2">
                                 <div class="col-6">
                                     <label class="form-label fw-semibold mb-1 small">PV Atual</label>
