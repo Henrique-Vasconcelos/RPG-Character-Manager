@@ -134,6 +134,12 @@ public class PersonagemController {
         atributos.setInteligencia(atributosForm.getInteligencia());
         atributos.setSabedoria(atributosForm.getSabedoria());
         atributos.setCarisma(atributosForm.getCarisma());
+        atributos.setResistenciaForca(atributosForm.isResistenciaForca());
+        atributos.setResistenciaDestreza(atributosForm.isResistenciaDestreza());
+        atributos.setResistenciaConstituicao(atributosForm.isResistenciaConstituicao());
+        atributos.setResistenciaInteligencia(atributosForm.isResistenciaInteligencia());
+        atributos.setResistenciaSabedoria(atributosForm.isResistenciaSabedoria());
+        atributos.setResistenciaCarisma(atributosForm.isResistenciaCarisma());
         atributosRepository.save(atributos);
 
         List<Pericia> pericias = periciaRepository.findByPersonagemId(id);

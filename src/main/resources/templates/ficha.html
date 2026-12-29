@@ -31,7 +31,7 @@
     </div>
 
     <div class="row g-4">
-        <!-- Coluna Principal da Ficha (Atributos + Combate + Perícias) -->
+        <!-- Coluna Principal da Ficha (Atributos + Combate + Resistências + Perícias) -->
         <div class="col-lg-8">
             <form th:action="@{/personagens/{id}/atualizar(id=${personagem.id})}" th:object="${atributos}" method="post">
 
@@ -81,9 +81,10 @@
                     </div>
                 </div>
 
-                <!-- Subcolunas: Combate/Status à esquerda e Perícias ao centro -->
+                <!-- Subcolunas: Combate/Resistências à esquerda e Perícias ao centro -->
                 <div class="row g-3">
                     <div class="col-md-5">
+                        <!-- Card Combate & Status -->
                         <div class="card-rpg">
                             <div class="titulo-secao">Combate &amp; Status</div>
 
@@ -150,8 +151,62 @@
 
                             <button type="submit" class="btn btn-rpg w-100 py-2">Salvar Ficha</button>
                         </div>
+
+                        <!-- Card Testes de Resistência -->
+                        <div class="card-rpg mt-3">
+                            <div class="titulo-secao">Testes de Resistência</div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaForca}">
+                                            <span>FOR</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('FOR', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaConstituicao}">
+                                            <span>CON</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('CON', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaSabedoria}">
+                                            <span>SAB</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('SAB', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaDestreza}">
+                                            <span>DES</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('DES', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaInteligencia}">
+                                            <span>INT</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('INT', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                    <div class="pericia-linha">
+                                        <label class="d-flex align-items-center gap-2 mb-0" style="cursor: pointer;">
+                                            <input class="form-check-input mt-0" type="checkbox" th:field="*{resistenciaCarisma}">
+                                            <span>CAR</span>
+                                        </label>
+                                        <strong th:text="${atributos.formatarResistencia('CAR', personagem.bonusProficiencia)}">+0</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
+                    <!-- Card Perícias -->
                     <div class="col-md-7">
                         <div class="card-rpg">
                             <div class="titulo-secao">Perícias</div>
