@@ -127,3 +127,20 @@ body {
     background-color: var(--carmesim-escuro);
     color: #fff;
 }
+
+.avatar-ficha {
+    width: 76px;
+    height: 76px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    object-fit: cover;
+    background-color: #1f1b18;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #d4af37;
+    flex-shrink: 0;
+}

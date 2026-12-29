@@ -95,9 +95,16 @@ public class PersonagemController {
         double pesoTotal = inventario.stream()
                 .mapToDouble(ItemInventario::getPesoTotal)
                 .sum();
-
         ItemInventario novoItem = new ItemInventario();
         novoItem.setQuantidade(1);
+
+        double cargaMaxima = atributos.getCapacidadeCargaKg();
+        int porcentagemCarga = cargaMaxima > 0 ? (int) Math.min((pesoTotal * 100) / cargaMaxima, 100) : 0;
+        boolean sobrecarregado = pesoTotal > cargaMaxima;
+
+        model.addAttribute("cargaMaxima", cargaMaxima);
+        model.addAttribute("porcentagemCarga", porcentagemCarga);
+        model.addAttribute("sobrecarregado", sobrecarregado);
 
         model.addAttribute("inventario", inventario);
         model.addAttribute("pesoTotal", pesoTotal);
@@ -117,14 +124,16 @@ public class PersonagemController {
                                  @RequestParam int classeDeArmadura,
                                  @RequestParam (required = false) List<Long> periciasProficientesIds,
                                  Atributos atributosForm,
-                                @RequestParam int pontosVidaMaximos,
-                                @RequestParam String deslocamento) {
+                                 @RequestParam int pontosVidaMaximos,
+                                 @RequestParam String deslocamento,
+                                 @RequestParam(required = false) String fotoUrl) {
         Personagem personagem = personagemRepository.findById(id).orElseThrow();
         personagem.setNivel(nivel);
         personagem.setPontosVida(pontosVida);
         personagem.setClasseDeArmadura(classeDeArmadura);
         personagem.setPontosVidaMaximos(pontosVidaMaximos);
         personagem.setDeslocamento(deslocamento);
+        personagem.setFotoUrl(fotoUrl);
         personagemRepository.save(personagem);
         
         Atributos atributos = atributosRepository.findByPersonagemId(id).orElseThrow();

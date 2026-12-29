@@ -25,10 +25,13 @@ public class Personagem {
     @JoinColumn(name = "sistema_id", nullable = false) //Define a coluna de junção
     private SistemaRpg sistema;
 
+    @Column(length = 500)
+    private String fotoUrl;
+
     public Personagem() {
     }
 
-    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento) {
+    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento, String fotoUrl) {
         this.nome = nome;
         this.nivel = nivel;
         this.pontosVida = pontosVida;
@@ -37,6 +40,7 @@ public class Personagem {
         this.pontosVidaMaximos = pontosVidaMaximos;
         this.deslocamento = deslocamento;
         this.classeDeArmadura = classeDeArmadura;
+        this.fotoUrl = fotoUrl;
     }
 
     public int getBonusProficiencia() {
@@ -134,4 +138,13 @@ public class Personagem {
     public void setSistema(SistemaRpg sistema) {
         this.sistema = sistema;
     }
+
+    public String getFotoUrl() {
+        return fotoUrl;
+    }
+
+    public void setFotoUrl(String fotoUrl) {
+        this.fotoUrl = fotoUrl;
+    }
+    
 }

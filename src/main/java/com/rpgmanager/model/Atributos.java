@@ -84,6 +84,10 @@ public class Atributos {
         return total >= 0 ? "+" + total : String.valueOf(total);
     }
 
+    public double getCapacidadeCargaKg(){
+        return this.forca * 7.5;
+    }
+
 
     // Getters e Setters
     public Personagem getPersonagem() {

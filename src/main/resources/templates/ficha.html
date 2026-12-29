@@ -14,14 +14,22 @@
         <a th:href="@{/personagens}" class="btn btn-sm btn-outline-dark">← Voltar para Meus Personagens</a>
     </div>
 
-    <!-- Banner Carmesim no Topo -->
+    <!-- Banner Carmesim com Avatar -->
     <div class="banner-ficha d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 th:text="${personagem.nome}">Nome</h1>
-            <div class="mt-1 opacity-75">
-                <span th:text="${personagem.raca}">Raça</span> •
-                <span th:text="${personagem.classe}">Classe</span> •
-                <span th:text="${personagem.sistema.nome}">Sistema</span>
+        <div class="d-flex align-items-center gap-3">
+            <img th:if="${personagem.fotoUrl != null and !personagem.fotoUrl.isBlank()}"
+                 th:src="${personagem.fotoUrl}" alt="Avatar" class="avatar-ficha">
+            <div th:if="${personagem.fotoUrl == null or personagem.fotoUrl.isBlank()}"
+                 class="avatar-ficha"
+                 th:text="${#strings.isEmpty(personagem.nome) ? '?' : #strings.toUpperCase(#strings.substring(personagem.nome, 0, 1))}">T</div>
+
+            <div>
+                <h1 th:text="${personagem.nome}">Nome</h1>
+                <div class="mt-1 opacity-75">
+                    <span th:text="${personagem.raca}">Raça</span> •
+                    <span th:text="${personagem.classe}">Classe</span> •
+                    <span th:text="${personagem.sistema.nome}">Sistema</span>
+                </div>
             </div>
         </div>
         <div class="nivel-badge">
@@ -134,7 +142,7 @@
                                 </div>
                             </div>
 
-                            <div class="row g-2 mb-3">
+                            <div class="row g-2 mb-2">
                                 <div class="col-4">
                                     <label class="form-label fw-semibold mb-1 small">CA</label>
                                     <input type="number" class="form-control" name="classeDeArmadura" th:value="${personagem.classeDeArmadura}" min="1" required>
@@ -147,6 +155,11 @@
                                     <label class="form-label fw-semibold mb-1 small">Desloc.</label>
                                     <input type="text" class="form-control" name="deslocamento" th:value="${personagem.deslocamento}" required>
                                 </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold mb-1 small">URL da Foto (opcional)</label>
+                                <input type="url" class="form-control form-control-sm" name="fotoUrl" th:value="${personagem.fotoUrl}" placeholder="https://...">
                             </div>
 
                             <button type="submit" class="btn btn-rpg w-100 py-2">Salvar Ficha</button>
@@ -230,7 +243,18 @@
             <div class="card-rpg mb-3">
                 <div class="titulo-secao d-flex justify-content-between">
                     <span>Inventário</span>
-                    <span th:text="${#numbers.formatDecimal(pesoTotal, 1, 2)} + ' kg'">0.00 kg</span>
+                    <span th:text="${#numbers.formatDecimal(pesoTotal, 1, 2)} + ' / ' + ${#numbers.formatDecimal(cargaMaxima, 1, 2)} + ' kg'">0.00 / 75.00 kg</span>
+                </div>
+
+                <!-- Barra de Capacidade de Carga -->
+                <div class="progress mb-2" style="height: 10px; background-color: #d8cfc0;">
+                    <div class="progress-bar" role="progressbar"
+                         th:classappend="${sobrecarregado} ? 'bg-danger' : 'bg-secondary'"
+                         th:style="'width: ' + ${porcentagemCarga} + '%; transition: width 0.3s;'">
+                    </div>
+                </div>
+                <div th:if="${sobrecarregado}" class="alert alert-danger py-1 px-2 small mb-2">
+                    Personagem sobrecarregado!
                 </div>
 
                 <p th:if="${#lists.isEmpty(inventario)}" class="text-muted small mb-2">Mochila vazia.</p>
