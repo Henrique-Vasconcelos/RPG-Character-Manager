@@ -30,10 +30,18 @@ public class Personagem {
     @Column(length = 500)
     private String fotoUrl;
 
+    @ManyToOne
+    @JoinColumn(name = "usuario_id") // Opcional por enquanto para não dar conflito com o Thorin já salvo no banco
+    private Usuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = "campanha_id") // Opcional: personagem pode existir sem campanha ainda
+    private Campanha campanha;
+
     public Personagem() {
     }
 
-    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento, String fotoUrl, int sucessosMorte, int falhasMorte) {
+    public Personagem(String nome, int nivel, int pontosVida, String classe, String raca, int classeDeArmadura, int pontosVidaMaximos, String deslocamento, String fotoUrl, int sucessosMorte, int falhasMorte, Usuario usuario, Campanha campanha) {
         this.nome = nome;
         this.nivel = nivel;
         this.pontosVida = pontosVida;
@@ -45,6 +53,8 @@ public class Personagem {
         this.fotoUrl = fotoUrl;
         this.sucessosMorte = sucessosMorte;
         this.falhasMorte = falhasMorte;
+        this.usuario = usuario;
+        this.campanha = campanha;
     }
 
     public int getBonusProficiencia() {
